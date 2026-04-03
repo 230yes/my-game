@@ -1,0 +1,142 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Лифтёр</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <span>ЛИФТЁР</span>
+      <button id="btnPause" class="pause-btn" aria-pressed="false">Пауза</button>
+    </header>
+
+    <section class="timer-section">
+      <div id="timerCircle" class="timer-circle">
+        <span id="timerText" class="timer-text">10:00</span>
+      </div>
+      <div class="timer-bar">
+        <div id="timerBarFill" class="timer-bar-fill"></div>
+      </div>
+      <div class="story-progress">
+        <div class="story-label">Прогресс истории</div>
+        <div class="story-bar"><div id="storyFill" class="story-fill"></div></div>
+      </div>
+      <div class="stats-panel">
+        <div class="stat">
+          <div class="stat-label">Доверие</div>
+          <div class="stat-bar"><div id="trustFill" class="stat-fill"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Страх</div>
+          <div class="stat-bar"><div id="fearFill" class="stat-fill"></div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Состояние</div>
+          <div class="stat-bar"><div id="healthFill" class="stat-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-section">
+      <div id="chatWindow" class="chat-window"></div>
+      <div id="typingIndicator" class="typing-indicator hidden">
+        <span>Человек печатает</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+    </section>
+
+    <section class="answer-section">
+      <div class="answer-prompt">Выбери ответ за 10 секунд</div>
+      <button id="btnGreen" class="answer-btn green" disabled></button>
+      <button id="btnBlue" class="answer-btn blue" disabled></button>
+      <button id="btnRed" class="answer-btn red" disabled></button>
+    </section>
+  </div>
+
+  <div id="overlay" class="overlay hidden"></div>
+  <div id="pauseOverlay" class="pause-overlay hidden">
+    <div class="pause-card">
+      <div class="pause-title">ПАУЗА</div>
+      <div class="pause-text">Таймер остановлен. Нажми «Пауза», чтобы продолжить.</div>
+      <button id="btnResume" class="primary pause-resume">Продолжить</button>
+      <button id="btnReward" class="secondary reward-btn">Смотреть рекламу и получить бонус</button>
+      <div class="reward-note">Бонус: +5 доверия и −5 страха (1 раз за игру)</div>
+    </div>
+  </div>
+
+  <div id="rotateOverlay" class="rotate-overlay hidden">
+    <div class="rotate-card">
+      <div class="rotate-title">Поверните устройство</div>
+      <div class="rotate-text">Игра рассчитана на портретную ориентацию.</div>
+    </div>
+  </div>
+
+  <div id="menu" class="modal hidden">
+    <div class="modal-card menu-card">
+      <h1>ЛИФТЁР</h1>
+      <p class="muted">Ты диспетчер. 10 минут, чтобы спасти человека.</p>
+
+      <div class="menu-grid">
+        <label class="menu-field">
+          <span>Тип человека</span>
+          <select id="npcTypeSelect">
+            <option value="random">Случайный</option>
+            <option value="courier">Курьер</option>
+            <option value="elder">Пожилой</option>
+            <option value="parent">Родитель</option>
+            <option value="student">Студент</option>
+            <option value="engineer">Инженер</option>
+          </select>
+        </label>
+
+        <label class="menu-field">
+          <span>Имя человека</span>
+          <input id="npcNameInput" type="text" placeholder="Случайное" />
+        </label>
+
+        <label class="menu-field">
+          <span>Имя диспетчера</span>
+          <input id="dispatcherNameInput" type="text" placeholder="Случайное" />
+        </label>
+
+        <button id="btnRandomNames" class="ghost">Случайные имена</button>
+      </div>
+
+      <div class="howto">
+        <div class="howto-title">Как играть</div>
+        <ul class="howto-list">
+          <li>Читайте сообщения и выбирайте ответы до истечения таймера.</li>
+          <li>Доверие и страх меняют поведение человека и финал.</li>
+          <li>На мобильных играйте в портретной ориентации.</li>
+        </ul>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btnNew" class="primary">Начать новую</button>
+        <button id="btnContinue" class="secondary" disabled>Продолжить</button>
+        <button id="btnReset" class="ghost" disabled>Сбросить сохранение</button>
+      </div>
+      <p id="continueHint" class="muted small hidden"></p>
+    </div>
+  </div>
+
+  <div id="ending" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="endingTitle"></h2>
+      <p id="endingText"></p>
+      <div id="endingStats" class="ending-stats"></div>
+      <div class="modal-actions">
+        <button id="btnReplay" class="primary">Сыграть ещё</button>
+        <button id="btnMenu" class="secondary">В меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yandex Games SDK -->
+  <script src="/sdk.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
